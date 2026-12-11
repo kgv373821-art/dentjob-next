@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { seoLandingPages } from "@/lib/seoLandingPages";
 import { createClient } from "@/lib/supabase/server";
 import JobCard from "@/components/JobCard";
 import { REGIONS, JOB_TYPES, LAB_SPECIALTIES, EMPLOYMENT_TYPES, isLabJob, regionLabel } from "@/lib/constants";
@@ -238,6 +240,22 @@ export default async function JobsPage({
           })()}
         </>
       )}
+
+      {/* 지역·직종별 목록 페이지로 가는 내부 링크 — 구글이 이 페이지들을 찾고 색인하도록 */}
+      <nav className="mt-10" aria-label="지역·직종별 채용정보">
+        <h2 className="mb-3 text-[14px] font-extrabold text-ink-soft">지역·직종별 채용정보</h2>
+        <div className="flex flex-wrap gap-2">
+          {seoLandingPages.map((p) => (
+            <Link
+              key={p.slug}
+              href={`/jobs/seo/${p.slug}`}
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-[12.5px] font-semibold text-ink-soft hover:border-teal hover:text-teal"
+            >
+              {p.title}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

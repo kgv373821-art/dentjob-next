@@ -170,17 +170,18 @@ const PAGES: [AreaKey, KindKey][] = [
 function buildPage(areaKey: AreaKey, kindKey: KindKey): SeoLandingPage {
   const area = AREAS[areaKey];
   const kind = KINDS[kindKey];
+  // 사람들이 실제로 검색하는 말("서울 치과기공사 구인", "경기 치과기공소 채용")을 제목 앞에 둡니다.
   const title =
     kindKey === "dental-technician"
       ? `${area.label} 치과기공사 구인·구직`
       : kindKey === "dental-lab"
-        ? `${area.label} 기공소 직원 채용`
+        ? `${area.label} 치과기공소 채용`
         : `${area.label} ${kind.label} 채용`;
   const workplace = kind.isLab ? "기공소와 치과 내 기공실" : "치과의원과 병원";
   return {
     slug: `${areaKey}-${kindKey}-jobs`,
     title,
-    description: `${area.label} 지역 ${kind.label} 채용공고와 지역별 급여·근무조건 정보를 한곳에서 확인하세요. ${workplace}의 최신 공고를 비교하고 바로 지원할 수 있습니다.`,
+    description: `${title} 공고 모음 — ${area.label} ${workplace}의 최신 ${kind.label} 채용공고와 지역별 급여·근무조건을 한곳에서 비교하고 바로 지원하세요.`,
     regions: area.regions,
     jobTypes: kind.jobTypes,
     intro: `${area.label} 지역 ${workplace}의 최신 ${kind.label} 채용공고입니다.`,

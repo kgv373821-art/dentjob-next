@@ -8,7 +8,25 @@ import FavoriteButton from "@/components/FavoriteButton";
 import KakaoShareButton from "@/components/KakaoShareButton";
 import RecentlyViewedTracker from "@/components/RecentlyViewedTracker";
 import { getMyFavoriteIds } from "@/lib/actions/favorites";
-import { formatPay, regionLabel } from "@/lib/constants";
+import { formatPay, regionLabel, SEOUL_REGIONS, GYEONGGI_REGIONS, INCHEON_REGIONS } from "@/lib/constants";
+
+/** 구글 JobPosting addressRegion — 시·도 이름 */
+function addressRegionOf(region: string | null | undefined): string | undefined {
+  if (!region) return undefined;
+  if (SEOUL_REGIONS.includes(region)) return "서울특별시";
+  if (GYEONGGI_REGIONS.includes(region)) return "경기도";
+  if (INCHEON_REGIONS.includes(region)) return "인천광역시";
+  return undefined;
+}
+
+/** 주소 안에 적힌 5자리 우편번호(예: "(06236)")만 꺼냅니다. 없으면 지어내지 않습니다. */
+function postalCodeOf(...texts: (string | null | undefined)[]): string | undefined {
+  for (const t of texts) {
+    const m = t?.match(/(?<!\d)(\d{5})(?!\d)/);
+    if (m) return m[1];
+  }
+  return undefined;
+}
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -111,6 +129,8 @@ export default async function JobDetailPage({ params }: Props) {
     (!!job.recruit_end_date && job.recruit_end_date < new Date().toISOString().slice(0, 10));
   const isLab = !!job.lab_id;
   const validThrough = job.recruit_end_date || job.expires_at;
+  const addressRegion = addressRegionOf(job.region);
+  const postalCode = postalCodeOf(job.work_address, address);
   const jobPosting = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
@@ -129,6 +149,8 @@ export default async function JobDetailPage({ params }: Props) {
       address: {
         "@type": "PostalAddress",
         addressLocality: regionLabel(job.region),
+        ...(addressRegion ? { addressRegion } : {}),
+        ...(postalCode ? { postalCode } : {}),
         ...(address || job.work_address ? { streetAddress: job.work_address || address } : {}),
         addressCountry: "KR",
       },
