@@ -13,6 +13,8 @@ export function parseJobDetailFields(formData: FormData) {
     application_email: str("application_email"),
     required_documents: str("required_documents"),
     work_address: str("work_address"),
+    // DB가 5자리만 받으므로 형식이 틀리면 비워 저장이 막히지 않게 합니다.
+    postal_code: /^\d{5}$/.test(str("postal_code") || "") ? str("postal_code") : null,
     nearby_station: str("nearby_station"),
     homepage_url: str("homepage_url"),
     hr_contact_name: str("hr_contact_name"),

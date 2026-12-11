@@ -131,6 +131,7 @@ export interface JobPost {
   application_email: string | null;
   required_documents: string | null;
   work_address: string | null;
+  postal_code: string | null;
   nearby_station: string | null;
   homepage_url: string | null;
   hr_contact_name: string | null;

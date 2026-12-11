@@ -3,6 +3,7 @@
 import { useActionState, useMemo, useRef, useState } from "react";
 import { adminCreateJobPost, adminUpdateJobPost } from "@/lib/actions/admin";
 import { createClient } from "@/lib/supabase/client";
+import AddressSearchInput from "@/components/AddressSearchInput";
 import { REGIONS, JOB_TYPES, LAB_SPECIALTIES, LAB_JOB_CATEGORIES, EMPLOYMENT_TYPES, EDUCATION_LEVELS, regionLabel } from "@/lib/constants";
 import type { JobPost } from "@/lib/types";
 
@@ -452,12 +453,7 @@ export default function AdminJobForm({ accounts, job }: { accounts: Account[]; j
               placeholder="제출서류 (예: 이력서, 자기소개서)"
               className="w-full rounded-sm border border-line bg-white px-3 py-2.5 text-[13.5px]"
             />
-            <input
-              name="work_address"
-              defaultValue={job?.work_address || ""}
-              placeholder="근무지 상세주소"
-              className="w-full rounded-sm border border-line bg-white px-3 py-2.5 text-[13.5px]"
-            />
+            <AddressSearchInput defaultAddress={job?.work_address} defaultPostalCode={job?.postal_code} />
             <input
               name="nearby_station"
               defaultValue={job?.nearby_station || ""}

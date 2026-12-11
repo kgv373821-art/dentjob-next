@@ -130,7 +130,7 @@ export default async function JobDetailPage({ params }: Props) {
   const isLab = !!job.lab_id;
   const validThrough = job.recruit_end_date || job.expires_at;
   const addressRegion = addressRegionOf(job.region);
-  const postalCode = postalCodeOf(job.work_address, address);
+  const postalCode = job.postal_code || postalCodeOf(job.work_address, address);
   const jobPosting = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
